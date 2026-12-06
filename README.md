@@ -45,7 +45,7 @@ Room cards map to the supplied original photographs:
 
 ## Before going live
 - The project pins Node.js 22.x for the native `better-sqlite3` dependency. On Vercel, make sure the project Node.js version is also set to 22.x.
-- Vercel's serverless filesystem is not persistent storage. Use a durable database for bookings and messages before production; a local SQLite file can be lost between function instances or deployments.
+- On Vercel, SQLite defaults to `/tmp/oro-v2.db` because the deployed application directory is read-only. Vercel's `/tmp` storage is temporary and may not be shared between function instances; use a durable database for bookings and messages before production.
 - Verify all room names, descriptions, rates, capacity, availability and policies.
 - Confirm contact details and map pin.
 - Set a strong `ADMIN_KEY`.

@@ -4,7 +4,7 @@ const crypto = require('crypto');
 const path = require('path');
 
 const KEY_ID = process.env.RAZORPAY_KEY_ID, KEY_SECRET = process.env.RAZORPAY_KEY_SECRET;
-const db = new Database(process.env.DB || 'oro-v2.db');
+const db = new Database(process.env.DB || (process.env.VERCEL ? '/tmp/oro-v2.db' : 'oro-v2.db'));
 db.exec(`
 CREATE TABLE IF NOT EXISTS rooms(id INTEGER PRIMARY KEY, name TEXT, type TEXT, blurb TEXT, price INTEGER, sleeps INTEGER, units INTEGER);
 CREATE TABLE IF NOT EXISTS bookings(id INTEGER PRIMARY KEY, room_id INTEGER, name TEXT, email TEXT, phone TEXT,
