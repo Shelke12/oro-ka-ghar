@@ -9,7 +9,7 @@ A responsive, editorial-style website for Oro Ka Ghar in Naggar, Manali.
 - Razorpay Checkout (optional; pay-at-stay demo mode when keys are absent)
 
 ## Run locally
-1. Install Node.js 18 or newer.
+1. Install Node.js 22.x.
 2. Open a terminal in this folder.
 3. Run `npm install`.
 4. Start with `npm start`.
@@ -44,6 +44,8 @@ Room cards map to the supplied original photographs:
 - Bunk Dorm → `dorm-bunks.webp`
 
 ## Before going live
+- The project pins Node.js 22.x for the native `better-sqlite3` dependency. On Vercel, make sure the project Node.js version is also set to 22.x.
+- Vercel's serverless filesystem is not persistent storage. Use a durable database for bookings and messages before production; a local SQLite file can be lost between function instances or deployments.
 - Verify all room names, descriptions, rates, capacity, availability and policies.
 - Confirm contact details and map pin.
 - Set a strong `ADMIN_KEY`.
