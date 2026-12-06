@@ -1,0 +1,8 @@
+{
+  "name": "oro-ka-ghar",
+  "version": "1.0.0",
+  "description": "Full stack hotel website for Oro ka ghar, Naggar, Manali",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "better-sqlite3": "^11.3.0", "express": "^4.19.2" }
+}
